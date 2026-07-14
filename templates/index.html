@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The English Ladder - Learn English Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --success: #48bb78;
+            --danger: #f56565;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .logo-large {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-large i {
+            font-size: 80px;
+            color: var(--primary);
+        }
+
+        .btn-hero {
+            padding: 12px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border-radius: 10px;
+            background: white;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-top-color: var(--primary);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .feature-card h5 {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+
+        .feature-card p {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        /* Levels Section */
+        .levels {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .level-badge:hover {
+            transform: scale(1.05);
+        }
+
+        .beginner {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        .intermediate {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .advanced {
+            background: #bee3f8;
+            color: #2c5282;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #4a5568;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .testimonial-role {
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        footer h5 {
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        footer a {
+            color: #cbd5e0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* Navbar */
+        .navbar {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: white !important;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--primary) !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: #4a5568 !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .logo-large {
+                width: 100px;
+                height: 100px;
+            }
+
+            .logo-large i {
+                font-size: 50px;
+            }
+
+            .btn-hero {
+                padding: 10px 25px;
+                font-size: 1rem;
+                margin: 5px;
+            }
+
+            .stat-number {
+                font-size: 1.8rem;
+            }
+
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-book"></i> The English Ladder
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#levels">Levels</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('login') }}" class="btn btn-primary btn-sm ms-2">Student Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_login') }}" class="btn btn-outline-primary btn-sm ms-2">Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="logo-large">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h1>The English Ladder</h1>
+                <p>Step by step. Soar to fluency.</p>
+                <p style="font-size: 1rem; opacity: 0.9;">Master English from Beginner to Advanced with our personalized learning path</p>
+                <div style="margin-top: 40px;">
+                    <a href="{{ url_for('login') }}" class="btn btn-light btn-hero">
+                        <i class="fas fa-sign-in-alt"></i> Student Login
+                    </a>
+                    <a href="{{ url_for('admin_login') }}" class="btn btn-outline-light btn-hero">
+                        <i class="fas fa-lock"></i> Admin Portal
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 style="font-size: 2.5rem; font-weight: 800; color: #2d3748; margin-bottom: 20px;">Why Choose Us?</h2>
+                <p style="font-size: 1.1rem; color: #718096;">Everything you need for successful English learning</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h5>Personal Schedule</h5>
+                        <p>Choose your own class times and manage your learning schedule with flexibility.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h5>Expert Teachers</h5>
+                        <p>Learn from experienced English teachers dedicated to your progress.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h5>Track Progress</h5>
+                        <p>Monitor your learning journey with detailed progress tracking and analytics.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h5>Global Community</h5>
+                        <p>Connect with students from around the world in a supportive learning environment.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h5>Mobile Friendly</h5>
+                        <p>Access your classes and materials anytime, anywhere on any device.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h5>Smart Reminders</h5>
+                        <p>Get notifications so you never miss your scheduled classes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Levels Section -->
+    <section class="levels" id="levels">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 style="font-size: 2.5rem; font-weight: 800; color: #2d3748; margin-bottom: 20px;">12 Levels of Learning</h2>
+                <p style="font-size: 1.1rem; color: #718096;">Progress from beginner to advanced at your own pace</p>
+            </div>
+
+            <div class="row text-center">
+                <div class="col-md-12">
+                    <h5 style="margin-bottom: 20px; color: #2d3748; font-weight: 600;">
+                        <i class="fas fa-graduation-cap"></i> Your Learning Path
+                    </h5>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <h6 style="color: #c53030; font-weight: 600; margin-top: 20px; margin-bottom: 15px;">
+                        <i class="fas fa-walking"></i> Beginner (Levels 1-4)
+                    </h6>
+                    <p style="color: #718096; margin-bottom: 20px;">Start your journey with basics: vocabulary, simple grammar, and fundamental communication skills.</p>
+                    <div>
+                        <span class="level-badge beginner">Level 1</span>
+                        <span class="level-badge beginner">Level 2</span>
+                        <span class="level-badge beginner">Level 3</span>
+                        <span class="level-badge beginner">Level 4</span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <h6 style="color: #22543d; font-weight: 600; margin-top: 20px; margin-bottom: 15px;">
+                        <i class="fas fa-chart-line"></i> Intermediate (Levels 5-8)
+                    </h6>
+                    <p style="color: #718096; margin-bottom: 20px;">Build confidence with complex sentences, conversations, and deeper language understanding.</p>
+                    <div>
+                        <span class="level-badge intermediate">Level 5</span>
+                        <span class="level-badge intermediate">Level 6</span>
+                        <span class="level-badge intermediate">Level 7</span>
+                        <span class="level-badge intermediate">Level 8</span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <h6 style="color: #2c5282; font-weight: 600; margin-top: 20px; margin-bottom: 15px;">
+                        <i class="fas fa-crown"></i> Advanced (Levels 9-12)
+                    </h6>
+                    <p style="color: #718096; margin-bottom: 20px;">Master professional English, idioms, advanced grammar, and fluent communication.</p>
+                    <div>
+                        <span class="level-badge advanced">Level 9</span>
+                        <span class="level-badge advanced">Level 10</span>
+                        <span class="level-badge advanced">Level 11</span>
+                        <span class="level-badge advanced">Level 12</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">5000+</div>
+                        <div class="stat-label">Active Students</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Expert Teachers</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">25K+</div>
+                        <div class="stat-label">Classes Completed</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfaction Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 style="font-size: 2.5rem; font-weight: 800; color: #2d3748; margin-bottom: 20px;">What Students Say</h2>
+                <p style="font-size: 1.1rem; color: #718096;">Real stories from our learning community</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"The English Ladder transformed my English skills. The personalized schedule and expert teachers made learning enjoyable and effective."</p>
+                        <p class="testimonial-author">Maria Garcia</p>
+                        <p class="testimonial-role">Level 8 Student</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"From beginner to intermediate in just 6 months! The structured curriculum and attentive teachers made all the difference in my learning journey."</p>
+                        <p class="testimonial-author">Ahmed Hassan</p>
+                        <p class="testimonial-role">Level 6 Student</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"The flexible scheduling and mobile app are amazing! I can learn at my own pace and track my progress easily. Highly recommended!"</p>
+                        <p class="testimonial-author">Lisa Wong</p>
+                        <p class="testimonial-role">Level 10 Student</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Start Your English Journey?</h2>
+            <p>Join thousands of students climbing the English Ladder</p>
+            <div>
+                <a href="{{ url_for('login') }}" class="btn btn-light btn-hero" style="background: white; color: var(--primary);">
+                    <i class="fas fa-user-plus"></i> Create Student Account
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <h5><i class="fas fa-book"></i> The English Ladder</h5>
+                    <p style="color: #cbd5e0;">Step by step. Soar to fluency.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#levels">Levels</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Legal</h5>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">License</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: #4a5568;">
+            <div class="row">
+                <div class="col-md-6">
+                    <p style="color: #cbd5e0;">&copy; 2024 The English Ladder. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p style="color: #cbd5e0;">Made with <i class="fas fa-heart" style="color: #f56565;"></i> by The English Ladder Team</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
